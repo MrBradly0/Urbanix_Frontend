@@ -1,0 +1,102 @@
+.auditor-page {
+  min-height: 100vh;
+  padding: 32px;
+  background: #f5f7fb;
+  color: #172033;
+  font-family: Arial, sans-serif;
+}
+
+.auditor-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 20px;
+  padding: 24px;
+  background: #172033;
+  color: #fff;
+  border-radius: 14px;
+}
+
+.auditor-header h1 {
+  margin: 0 0 8px;
+  font-size: 28px;
+}
+
+.auditor-header p {
+  margin: 0;
+  color: #cbd5e1;
+}
+
+.auditor-header button {
+  padding: 11px 18px;
+  border: none;
+  border-radius: 8px;
+  background: #f5c96a;
+  color: #172033;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.auditor-welcome {
+  margin: 28px 0;
+  padding: 24px;
+  background: #fff;
+  border-radius: 12px;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.04);
+}
+
+.auditor-welcome h2 {
+  margin-top: 0;
+}
+
+.auditor-welcome p {
+  color: #64748b;
+  line-height: 1.6;
+}
+
+.auditor-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 20px;
+}
+
+.auditor-card {
+  padding: 24px;
+  background: #fff;
+  border: 1px solid #e2e8f0;
+  border-radius: 12px;
+}
+
+.auditor-card h3 {
+  margin-top: 0;
+  font-size: 20px;
+}
+
+.auditor-card p {
+  line-height: 1.5;
+}
+
+.auditor-card span {
+  display: inline-block;
+  padding: 6px 10px;
+  background: #fef3c7;
+  color: #92400e;
+  border-radius: 6px;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+@media (max-width: 750px) {
+  .auditor-page {
+    padding: 16px;
+  }
+
+  .auditor-header {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .auditor-grid {
+    grid-template-columns: 1fr;
+  }
+}
