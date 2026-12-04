@@ -38,7 +38,6 @@ export default function App() {
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState('');
   const [message, setMessage] = useState('');
-  const [role, setRole] = useState('user');
   const [restoring, setRestoring] = useState(true);
 
   useEffect(() => {
@@ -83,7 +82,6 @@ export default function App() {
     setPassword('');
     setConfirmPassword('');
     setCode('');
-    setRole('user');
     setSetup(null);
   }
 
@@ -107,7 +105,7 @@ export default function App() {
       return;
     }
     run(async () => {
-      const data = await request('register.php', { full_name: fullName.trim(), email, password, role });
+      const data = await request('register.php', { full_name: fullName.trim(), email, password });
       setSetup({ uri: data.otpauth_uri, secret: data.secret });
       setConfirmPassword('');
       setPassword('');
@@ -158,10 +156,19 @@ export default function App() {
 
   function signOut() {
     clearForm();
+    let token = null;
     try {
+      token = localStorage.getItem('auth_token');
       localStorage.removeItem('auth_token');
     } catch {
       /* ignore */
+    }
+    // Revoke the token on the server so a copied token stops working.
+    if (token) {
+      fetch('/api/logout.php', {
+        method: 'POST',
+        headers: { Authorization: `Bearer ${token}` },
+      }).catch(() => {});
     }
     setUser(null);
     setPassword('');
@@ -220,12 +227,12 @@ export default function App() {
                 <label htmlFor="email">Email address</label>
                 <input id="email" type="email" value={email}
                   onChange={(e) => setEmail(e.target.value)}
-                  placeholder="you@example.com" autoComplete="off" required />
+                  placeholder="you@example.com" autoComplete="username" required />
 
                 <label htmlFor="password">Password</label>
                 <input id="password" type="password" value={password}
                   onChange={(e) => setPassword(e.target.value)}
-                  placeholder="Enter your password" autoComplete="new-password" required />
+                  placeholder="Enter your password" autoComplete="current-password" required />
 
                 {error && <p className="notice error">{error}</p>}
                 {message && <p className="notice">{message}</p>}
@@ -256,12 +263,7 @@ export default function App() {
                   onChange={(e) => setEmail(e.target.value)}
                   placeholder="you@example.com" autoComplete="off" maxLength={150} required />
 
-                <label htmlFor="register-role">Account type</label>
-                <select id="register-role" value={role} onChange={(e) => setRole(e.target.value)} required>
-                  <option value="user">User</option>
-                  <option value="manager">Manager</option>
-                  <option value="auditor">Auditor</option>
-                </select><label htmlFor="register-password">Password</label>
+                <label htmlFor="register-password">Password</label>
                 <input id="register-password" type="password" value={password}
                   onChange={(e) => setPassword(e.target.value)}
                   placeholder="At least 8 characters" autoComplete="new-password"
@@ -297,7 +299,7 @@ export default function App() {
                 <QRCodeSVG value={setup.uri} size={192} bgColor="#ffffff" fgColor="#000000" />
               </div>
               <p className="form-subtitle">
-                Can't scan? Enter this key manually:<br />
+                Can&apos;t scan? Enter this key manually:<br />
                 <strong style={{ wordBreak: 'break-all' }}>{setup.secret}</strong>
               </p>
               <form onSubmit={handleSetup}>
@@ -346,7 +348,7 @@ export default function App() {
 
           {step === 'complete' && (
             <>
-              <h2>You're signed in</h2>
+              <h2>You&apos;re signed in</h2>
               <p className="form-subtitle">Your login was successful.</p>
               {user && (
                 <div className="notice">
